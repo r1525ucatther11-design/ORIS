@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Страница не найдена</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #080a0f; --bg-panel: #0d1117; --border: #21262d;
+            --text-main: #c9d1d9; --text-muted: #8b949e;
+            --accent: #d4a017; --accent-hover: #e8b647;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Montserrat', sans-serif; background-color: var(--bg-dark); 
+            color: var(--text-main); display: flex; align-items: center; 
+            justify-content: center; min-height: 100vh; text-align: center;
+        }
+        .error-box {
+            background: var(--bg-panel); border: 1px solid var(--border);
+            border-radius: 16px; padding: 60px 40px; max-width: 500px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .error-code {
+            font-size: 80px; font-weight: 700; color: var(--accent);
+            line-height: 1; margin-bottom: 20px;
+        }
+        .error-title { font-size: 24px; color: #fff; margin-bottom: 15px; font-weight: 600; }
+        .error-desc { font-size: 15px; color: var(--text-muted); margin-bottom: 30px; }
+        .btn-back {
+            display: inline-block; background: var(--accent); color: var(--bg-dark);
+            padding: 12px 30px; font-weight: 700; font-size: 14px;
+            border-radius: 6px; text-decoration: none; transition: background 0.2s;
+        }
+        .btn-back:hover { background: var(--accent-hover); }
+    </style>
+</head>
+<body>
+    <div class="error-box">
+        <div class="error-code">404</div>
+        <div class="error-title">Страница не найдена</div>
+        <p class="error-desc">Похоже, вы забрели в неизведанный уголок бункера. Такой страницы здесь нет.</p>
+        <a href="/" class="btn-back">← Вернуться на главную</a>
+    </div>
+</body>
+</html>
