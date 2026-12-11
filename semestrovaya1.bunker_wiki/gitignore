@@ -1,6 +1,0 @@
-bin/
-obj/
-.vs/
-*.user
-BunkerTests/bin/
-BunkerTests/obj/
