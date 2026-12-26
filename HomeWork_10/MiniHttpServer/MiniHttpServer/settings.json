@@ -1,0 +1,6 @@
+{
+  "Port": 8890,
+  "Path": "",
+  "PublicDirectoryPath": "static",
+  "ConnectionString": "..."
+}
