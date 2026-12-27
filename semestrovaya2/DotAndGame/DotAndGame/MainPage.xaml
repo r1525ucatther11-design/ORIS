@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="DotAndGame.MainPage"
+    Title="Бункер"
+    BackgroundColor="#0D0D0D">
+
+    <Grid>
+        <Image x:Name="MenuBg" Source="background.png" Aspect="AspectFill" InputTransparent="True"
+               HorizontalOptions="Fill" VerticalOptions="Fill" />
+        <Image x:Name="TableBg" Source="table_background.png" Aspect="AspectFill" InputTransparent="True"
+               HorizontalOptions="Fill" VerticalOptions="Fill" IsVisible="False" />
+
+        <!-- Экран входа -->
+        <VerticalStackLayout x:Name="LoginLayout" Spacing="15" VerticalOptions="Center"
+                             HorizontalOptions="Center" WidthRequest="350">
+            <Image Source="logo.png" HeightRequest="120" />
+            <Label Text="ПОСЛЕДНИЙ ВЫБОР" FontSize="22" FontAttributes="Bold" TextColor="#FFD700"
+                   HorizontalOptions="Center" FontFamily="Courier New" />
+            <Entry x:Name="UserNameEntry" Placeholder="Ваше имя" PlaceholderColor="#777"
+                   TextColor="#FFD700" BackgroundColor="#222" FontSize="18" FontFamily="Courier New" />
+            <Entry x:Name="EmailEntry" Placeholder="Email" Keyboard="Email" PlaceholderColor="#777"
+                   TextColor="#FFD700" BackgroundColor="#222" FontSize="18" FontFamily="Courier New" />
+            <Button Text="ВОЙТИ В БУНКЕР" Clicked="ConnectButton_Clicked" BackgroundColor="#FFD700"
+                    TextColor="#111111" FontAttributes="Bold" FontSize="20" HeightRequest="60"
+                    CornerRadius="12" FontFamily="Courier New" />
+        </VerticalStackLayout>
+
+        <!-- Игровой экран -->
+        <Grid x:Name="GameLayout" IsVisible="False" Padding="10">
+
+            <!-- Верхний левый игрок -->
+            <VerticalStackLayout HorizontalOptions="Start" VerticalOptions="Start" Spacing="4" Margin="10,10,0,0">
+                <Image x:Name="TL_Avatar" Source="ava1.png" HeightRequest="140" WidthRequest="140" IsVisible="False" />
+                <Border x:Name="TL_NameBorder" Stroke="Transparent" StrokeThickness="2" Padding="2" StrokeShape="RoundRectangle 8">
+                    <Label x:Name="TL_Name" Text="" FontSize="22" FontAttributes="Bold" TextColor="#FFD700" FontFamily="Courier New" />
+                </Border>
+                <Label x:Name="TL_Crown" Text="" FontSize="22" TextColor="#FFD700" FontFamily="Courier New" />
+            </VerticalStackLayout>
+
+            <!-- Верхний правый игрок -->
+            <VerticalStackLayout HorizontalOptions="End" VerticalOptions="Start" Spacing="4" Margin="0,10,10,0">
+                <Image x:Name="TR_Avatar" Source="ava3.png" HeightRequest="140" WidthRequest="140" IsVisible="False" HorizontalOptions="End" />
+                <Border x:Name="TR_NameBorder" Stroke="Transparent" StrokeThickness="2" Padding="2" StrokeShape="RoundRectangle 8" HorizontalOptions="End">
+                    <Label x:Name="TR_Name" Text="" FontSize="22" FontAttributes="Bold" TextColor="#FFD700" HorizontalOptions="End" FontFamily="Courier New" />
+                </Border>
+                <Label x:Name="TR_Crown" Text="" FontSize="22" TextColor="#FFD700" HorizontalOptions="End" FontFamily="Courier New" />
+            </VerticalStackLayout>
+
+            <!-- Нижний левый игрок -->
+            <VerticalStackLayout HorizontalOptions="Start" VerticalOptions="End" Spacing="4" Margin="10,0,0,10">
+                <Image x:Name="BL_Avatar" Source="ava2.png" HeightRequest="140" WidthRequest="140" IsVisible="False" />
+                <Border x:Name="BL_NameBorder" Stroke="Transparent" StrokeThickness="2" Padding="2" StrokeShape="RoundRectangle 8">
+                    <Label x:Name="BL_Name" Text="" FontSize="22" FontAttributes="Bold" TextColor="#FFD700" FontFamily="Courier New" />
+                </Border>
+                <Label x:Name="BL_Crown" Text="" FontSize="22" TextColor="#FFD700" FontFamily="Courier New" />
+            </VerticalStackLayout>
+
+            <!-- Нижний правый игрок -->
+            <VerticalStackLayout HorizontalOptions="End" VerticalOptions="End" Spacing="4" Margin="0,0,10,10">
+                <Image x:Name="BR_Avatar" Source="ava4.png" HeightRequest="140" WidthRequest="140" IsVisible="False" HorizontalOptions="End" />
+                <Border x:Name="BR_NameBorder" Stroke="Transparent" StrokeThickness="2" Padding="2" StrokeShape="RoundRectangle 8" HorizontalOptions="End">
+                    <Label x:Name="BR_Name" Text="" FontSize="22" FontAttributes="Bold" TextColor="#FFD700" HorizontalOptions="End" FontFamily="Courier New" />
+                </Border>
+                <Label x:Name="BR_Crown" Text="" FontSize="22" TextColor="#FFD700" HorizontalOptions="End" FontFamily="Courier New" />
+            </VerticalStackLayout>
+
+            <!-- Верхняя панель -->
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Start" Spacing="4">
+                <Label x:Name="RoundLabel" Text="Ожидание игроков (1/4)" FontSize="28" FontAttributes="Bold"
+                       TextColor="#FFD700" HorizontalOptions="Center" FontFamily="Courier New" />
+                <Label x:Name="CatastropheLabel" Text="Катастрофа: ?" FontSize="18" TextColor="#AA8800"
+                       HorizontalOptions="Center" FontFamily="Courier New" />
+                <Label x:Name="BunkerLabel" Text="" FontSize="16" TextColor="#AA8800"
+                       HorizontalOptions="Center" FontFamily="Courier New" IsVisible="False" />
+                <Label x:Name="ThreatLabel" Text="" FontSize="16" TextColor="#AA8800"
+                       HorizontalOptions="Center" FontFamily="Courier New" IsVisible="False" />
+                <Label x:Name="ActivePlayerLabel" Text="" FontSize="20" TextColor="#2ECC71"
+                       HorizontalOptions="Center" FontFamily="Courier New" />
+                <Label x:Name="DiscussionBanner" Text="" FontSize="18" FontAttributes="Bold" TextColor="#2ECC71"
+                       HorizontalOptions="Center" FontFamily="Courier New" IsVisible="False" />
+                <Label x:Name="CountdownLabel" Text="" FontSize="48" FontAttributes="Bold" TextColor="#FFD700"
+                       HorizontalOptions="Center" FontFamily="Courier New" IsVisible="False" />
+                <Label x:Name="TimerLabel" Text="" FontSize="26" FontAttributes="Bold" TextColor="#FFD700"
+                       HorizontalOptions="Center" FontFamily="Courier New" IsVisible="False" />
+            </VerticalStackLayout>
+
+            <!-- Правая панель кнопок -->
+            <VerticalStackLayout HorizontalOptions="End" VerticalOptions="Center" WidthRequest="280" Spacing="10">
+                <Button x:Name="ChangeMusicButton" Text="🎵 Сменить музыку" Clicked="ChangeMusicButton_Clicked" BackgroundColor="#CC5500" TextColor="White" FontSize="13" CornerRadius="10" FontFamily="Courier New" IsVisible="False" />
+                <Button x:Name="StartGameButton" Text="Начать игру" Clicked="StartGameButton_Clicked"
+                        BackgroundColor="#2ECC71" TextColor="#111111" FontAttributes="Bold" FontSize="16"
+                        CornerRadius="10" FontFamily="Courier New" IsVisible="False" />
+                <Button x:Name="SelectCatastropheButton" Text="Выбрать катастрофу" Clicked="SelectCatastropheButton_Clicked"
+                        BackgroundColor="#FFD700" TextColor="#111111" FontSize="16" CornerRadius="10"
+                        FontFamily="Courier New" IsVisible="False" />
+                <Button x:Name="StartNextRoundButton" Text="Продолжить раунд" Clicked="StartNextRoundButton_Clicked"
+                        BackgroundColor="#2ECC71" TextColor="#111111" FontSize="16" CornerRadius="10"
+                        FontFamily="Courier New" IsVisible="False" />
+                <Button x:Name="SkipTurnButton" Text="Скипнуть ход" Clicked="SkipTurnButton_Clicked"
+                        BackgroundColor="#FFD700" TextColor="#111111" FontSize="16" CornerRadius="10"
+                        FontFamily="Courier New" IsVisible="False" />
+                <Button x:Name="SkipStudyButton" Text="Скипнуть изучение (0/4)" Clicked="SkipStudyButton_Clicked"
+                        BackgroundColor="#FFD700" TextColor="#111111" FontSize="14" CornerRadius="10"
+                        FontFamily="Courier New" IsVisible="False" />
+                <Button x:Name="SkipDiscussionButton" Text="Скипнуть обсуждение (0/4)" Clicked="SkipDiscussionButton_Clicked"
+                        BackgroundColor="#FFD700" TextColor="#111111" FontSize="14" CornerRadius="10"
+                        FontFamily="Courier New" IsVisible="False" />
+                <Picker x:Name="LeaderPicker" Title="Новый лидер" TitleColor="#777" TextColor="#FFD700"
+                        BackgroundColor="#222" FontFamily="Courier New" IsVisible="False" />
+                <Button x:Name="TransferLeaderButton" Text="Передать лидерство" Clicked="TransferLeaderButton_Clicked"
+                        BackgroundColor="#E74C3C" TextColor="White" FontSize="16" CornerRadius="10"
+                        FontFamily="Courier New" IsVisible="False" />
+</VerticalStackLayout>
+
+            <!-- Мои карты -->
+            <VerticalStackLayout HorizontalOptions="Start" VerticalOptions="Center" WidthRequest="340" Spacing="6">
+                <Label Text="МОИ КАРТЫ" FontSize="20" FontAttributes="Bold" TextColor="#FFD700" FontFamily="Courier New" />
+                <ScrollView HeightRequest="300">
+                    <CollectionView x:Name="MyCardsCollectionView">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Stroke="#FFD700" StrokeThickness="2" Padding="8" Margin="0,4"
+                                        StrokeShape="RoundRectangle 10" BackgroundColor="#CC222222">
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                        <Image Source="kartocki_bunker.png" HeightRequest="50" WidthRequest="50" IsVisible="{Binding IsRevealed}" />
+                                        <Image Source="logo.png" HeightRequest="50" WidthRequest="50" IsVisible="{Binding IsRevealed, Converter={StaticResource InverseBoolConverter}}" />
+                                        <VerticalStackLayout Grid.Column="1">
+                                            <Label Text="{Binding Type}" FontSize="14" TextColor="#AA8800" FontFamily="Courier New" />
+                                            <Label Text="{Binding Value}" FontSize="18" FontAttributes="Bold" TextColor="#FFD700" FontFamily="Courier New" IsVisible="{Binding IsRevealed}" />
+                                            <Label Text="ЗАКРЫТО" FontSize="16" FontAttributes="Bold" TextColor="#777" FontFamily="Courier New" IsVisible="{Binding IsRevealed, Converter={StaticResource InverseBoolConverter}}" />
+                                            <HorizontalStackLayout Spacing="6">
+                                                <Button Text="Изучить" Clicked="StudyButton_Clicked" BackgroundColor="#555"
+                                                        TextColor="#FFD700" FontSize="12" HeightRequest="28" CornerRadius="8"
+                                                        FontFamily="Courier New" />
+                                                <Button Text="Открыть" Clicked="RevealButton_Clicked" BackgroundColor="#FFD700"
+                                                        TextColor="#111111" FontSize="12" HeightRequest="28" CornerRadius="8"
+                                                        FontFamily="Courier New" />
+                                            </HorizontalStackLayout>
+                                        </VerticalStackLayout></Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </ScrollView>
+            </VerticalStackLayout>
+
+            <!-- Чат -->
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="End" WidthRequest="460" Spacing="6">
+                <Label Text="ЧАТ" FontSize="20" FontAttributes="Bold" TextColor="#FFD700" HorizontalOptions="Center" FontFamily="Courier New" />
+                <CollectionView x:Name="ChatCollectionView" HeightRequest="140">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding .}" TextColor="#DDDDDD" FontSize="14" Padding="2" FontFamily="Arial" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+                <Label x:Name="ChatHintLabel" Text="" FontSize="13" TextColor="#E74C3C"
+                       HorizontalOptions="Center" FontFamily="Courier New" IsVisible="False" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="5">
+                    <Entry x:Name="ChatEntry" Placeholder="Сообщение..." PlaceholderColor="#777"
+                           TextColor="#FFD700" BackgroundColor="#222" FontSize="16" FontFamily="Arial" />
+                    <Button x:Name="SendChatButton" Grid.Column="1" Text="Отправить" Clicked="SendChatButton_Clicked"
+                            BackgroundColor="#FFD700" TextColor="#111111" FontSize="16" CornerRadius="8"
+                            FontFamily="Courier New" />
+</Grid>
+            </VerticalStackLayout>
+</Grid>
+    
+
+                            
+            <!-- Оверлей голосования -->
+            <Grid x:Name="VoteOverlay" IsVisible="False" BackgroundColor="#A6000000"
+                  HorizontalOptions="Fill" VerticalOptions="Fill" ZIndex="100" Opacity="0">
+                <VerticalStackLayout Spacing="16" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label x:Name="VoteTitleLabel" Text="ВЫБЕРИТЕ, КТО НЕ ДОСТОИН ОСТАТЬСЯ В БУНКЕРЕ"
+                           FontSize="24" FontAttributes="Bold" TextColor="#FFD700"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center" FontFamily="Courier New" />
+                    <HorizontalStackLayout x:Name="VoteCandidatesLayout" Spacing="28"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                    <HorizontalStackLayout x:Name="VoteConfirmLayout" IsVisible="False" Spacing="12"
+                                           HorizontalOptions="Center">
+                        <Label x:Name="VoteConfirmLabel" Text="" FontSize="16" TextColor="#FFD700"
+                               VerticalOptions="Center" FontFamily="Courier New" />
+                        <Button Text="Да" Clicked="VoteConfirmYes_Clicked" BackgroundColor="#2ECC71"
+                                TextColor="#111111" WidthRequest="90" CornerRadius="10" FontFamily="Courier New" />
+                        <Button Text="Нет" Clicked="VoteConfirmNo_Clicked" BackgroundColor="#E74C3C"
+                                TextColor="White" WidthRequest="90" CornerRadius="10" FontFamily="Courier New" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Финальный экран -->
+            <Grid x:Name="FinalOverlay" IsVisible="False" BackgroundColor="#A6000000"
+                  HorizontalOptions="Fill" VerticalOptions="Fill" ZIndex="110" Opacity="0">
+                <VerticalStackLayout Spacing="16" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="ФИНАЛ" FontSize="34" FontAttributes="Bold" TextColor="#FFD700"
+                           HorizontalOptions="Center" FontFamily="Courier New" />
+                    <Label x:Name="FinalWinnersLabel" Text="" FontSize="20" TextColor="#2ECC71"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center" FontFamily="Courier New" />
+                    <Label x:Name="FinalEliminatedLabel" Text="" FontSize="20" TextColor="#E74C3C"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center" FontFamily="Courier New" />
+                    <Button Text="Выйти из игры" Clicked="FinalExit_Clicked" BackgroundColor="#FFD700"
+                            TextColor="#111111" FontAttributes="Bold" CornerRadius="10"
+                            FontFamily="Courier New" HeightRequest="48" WidthRequest="220" />
+                </VerticalStackLayout>
+            </Grid>
+        
+</Grid>
+
+</ContentPage>
